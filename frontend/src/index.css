@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 40% 98%; /* FAFAF7 */
+    --foreground: 20 14.3% 4.1%;
+    --card: 60 50% 99%; /* FFFEF9 */
+    --card-foreground: 20 14.3% 4.1%;
+    --popover: 60 50% 99%;
+    --popover-foreground: 20 14.3% 4.1%;
+    --primary: 174 84% 31%; /* 0D9488 */
+    --primary-foreground: 60 40% 98%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 38 92% 50%; /* F59E0B */
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 350 89% 60%; /* F43F5E */
+    --destructive-foreground: 60 40% 98%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 174 84% 31%;
+    --radius: 1rem;
+    --success: 160 84% 39%; /* 10B981 */
+    --warning: 38 92% 50%; /* F59E0B */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+  .mono-text {
+    @apply font-mono;
+  }
+}
+
+/* Magic UI animations */
+@layer utilities {
+  .animate-marquee {
+    animation: marquee var(--duration, 20s) linear infinite;
+  }
+  .animate-border-beam {
+    animation: border-beam calc(var(--duration, 15) * 1s) infinite linear;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+@keyframes border-beam {
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    --conic-position: from 0deg at 50% 50%;
+  }
+  100% {
+    --conic-position: from 360deg at 50% 50%;
+  }
+}
